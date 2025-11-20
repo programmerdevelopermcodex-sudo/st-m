@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>جميع المنتجات</title>
+</head>
+<body>
+    <h1>جميع المنتجات</h1>
+    <ul>
+        {% for product in products %}
+        <li>{{ product.name }} - {{ product.price }} ريال
+            <a href="{{ url_for('add_to_cart', product_id=product.id) }}">أضف إلى السلة</a>
+        </li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('home') }}">الصفحة الرئيسية</a> |
+    <a href="{{ url_for('cart') }}">سلة المشتريات</a>
+</body>
+</html>
